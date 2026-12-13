@@ -83,7 +83,7 @@ services:
   # Daily live backup of the Firefox profile volume to ./backup (keeps 7, one
   # per weekday).  A failed run never replaces the previous archive.
   backup:
-    image: alpine:3.24
+    image: alpine:3.25
     restart: unless-stopped
     security_opt:
       - no-new-privileges:true
