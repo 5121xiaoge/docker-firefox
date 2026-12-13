@@ -24,7 +24,7 @@ ARG NSPR_URL=https://ftp.mozilla.org/pub/mozilla.org/nspr/releases/v${NSPR_VERSI
 FROM --platform=$BUILDPLATFORM tonistiigi/xx AS xx
 
 # Build the membarrier check tool.
-FROM alpine:3.24 AS membarrier
+FROM alpine:3.25 AS membarrier
 WORKDIR /tmp
 COPY membarrier_check.c .
 RUN apk --no-cache add build-base linux-headers
@@ -32,7 +32,7 @@ RUN gcc -static -o membarrier_check membarrier_check.c
 RUN strip membarrier_check
 
 # Rebuild NSPR with 64-bit file offsets (Alpine's package caps PR_Seek64 at 2GiB on musl).
-FROM --platform=$BUILDPLATFORM alpine:3.24 AS nspr
+FROM --platform=$BUILDPLATFORM alpine:3.25 AS nspr
 ARG TARGETPLATFORM
 ARG NSPR_URL
 COPY --from=xx / /
